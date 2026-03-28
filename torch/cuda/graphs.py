@@ -533,6 +533,9 @@ def make_graphed_callables(
                     if static_input_surface[i].data_ptr() != inputs[i].data_ptr():
                         static_input_surface[i].copy_(inputs[i])
                 fwd_graph.replay()
+                for i in range(len_user_args):
+                    if static_input_surface[i].data_ptr() != inputs[i].data_ptr():
+                        inputs[i].copy_(static_input_surface[i])
                 if not isinstance(static_outputs, tuple):
                     raise AssertionError(
                         f"static_outputs must be tuple, got {type(static_outputs)}"
